@@ -1,0 +1,46 @@
+import requests
+import json
+
+# Camunda API URL
+url = "http://localhost:8080/engine-rest/engine/default/"
+
+# Update the process definition key to match the one in your Camunda deployment
+process_definition_key = 'test_flow'  # Replace with the correct process key
+
+# Start the process instance
+start_process_url = f"{url}process-definition/key/{process_definition_key}/start"
+
+headers = {
+    "Content-Type": "application/json",
+}
+
+data = {
+    "variables": {
+        "userName": {
+            "value": "John Doe",
+            "type": "String"
+        },
+        "orderId": {
+            "value": "12345",
+            "type": "String"
+        },
+        "amount": {
+            "value": 101.50,
+            "type": "Double"
+        },
+        "isPriority": {
+            "value": True,
+            "type": "Boolean"
+        }
+    }
+}
+
+response = requests.post(start_process_url, headers=headers, data=json.dumps(data))
+
+if response.status_code == 200:
+    print(f"Process '{process_definition_key}' started successfully.")
+    print(response.json())  
+else:
+    print(f"Failed to start the process. Status Code: {response.status_code}")
+    print(response.text)
+    
